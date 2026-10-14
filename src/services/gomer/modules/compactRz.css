@@ -1,0 +1,354 @@
+/* --- дизайн-токени (узгоджено з popup) --- */
+:root {
+  --prh-font-sans: "Geist", "Geist Sans", "SF Pro Display", "Switzer", "Helvetica Neue", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --prh-font-mono: "Geist Mono", "SF Mono", "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+  --prh-surface: #ffffff;
+  --prh-surface-2: #fbfbfa;
+  --prh-border: #eaeaea;
+  --prh-border-strong: #e2e1dc;
+  --prh-ink: #2f3437;
+  --prh-heading: #111111;
+  --prh-muted: #787774;
+  --prh-accent: #111111;
+}
+
+tr.prh-hidden-row,
+tr.prh-description-source-hidden,
+.prh-hidden-var { display: none !important; }
+
+body.prh-compact table.prh-detail > tbody > tr > td,
+body.prh-compact table.prh-detail > tbody > tr > th {
+  padding-top: 3px !important;
+  padding-bottom: 3px !important;
+}
+
+/* Сайт задає розмір шрифту окремим коміркам, тому спадкування не працювало. */
+body .prh-attr-table,
+body .prh-attr-table td,
+body .prh-attr-table th,
+body .prh-attr-table td a:not(.fa):not(.glyphicon),
+body .prh-attr-table td span:not(.fa):not(.glyphicon):not([class*='icon']) {
+  font-size: var(--prh-attr-size, 14px) !important;
+}
+
+body .prh-attr-table.prh-attributes-compact {
+  border-spacing: 0 !important;
+  border-collapse: collapse !important;
+}
+body .prh-attr-table.prh-attributes-compact td,
+body .prh-attr-table.prh-attributes-compact th {
+  padding: var(--prh-attr-pad-y, 2px) var(--prh-attr-pad-x, 4px) !important;
+  line-height: 1.15 !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+body .prh-attr-table.prh-attributes-compact td p,
+body .prh-attr-table.prh-attributes-compact td div {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  line-height: 1.15 !important;
+}
+body .prh-attr-table.prh-attributes-compact td a,
+body .prh-attr-table.prh-attributes-compact td span:not(.fa):not(.glyphicon):not([class*='icon']) {
+  line-height: 1.15 !important;
+}
+body .prh-attr-table.prh-attributes-compact img { max-height: 18px; }
+body .prh-attr-table.prh-attributes-compact tr.prh-unlinked-start > td {
+  border-top-width: 1px !important;
+}
+
+.prh-attr-table {
+  width: auto !important;
+  max-width: 100% !important;
+  table-layout: auto !important;
+  border-collapse: collapse !important;
+}
+.prh-attr-table td,
+.prh-attr-table th { overflow-wrap: anywhere; }
+
+/* Пастельні підсвічування (колір задають змінні --prh-*-bg / --prh-*-fg). */
+.prh-attr-table .prh-header-shop,
+.prh-attr-table .prh-header-rz {
+  font-weight: 600;
+}
+.prh-attr-table .prh-header-shop { background: var(--prh-shop-bg) !important; color: var(--prh-shop-fg) !important; }
+.prh-attr-table .prh-header-rz { background: var(--prh-rz-bg) !important; color: var(--prh-rz-fg) !important; }
+
+.prh-attr-table .prh-value-shop,
+.prh-attr-table .prh-value-rz,
+.prh-attr-table .prh-value-unlinked,
+.prh-attr-table .prh-value-not-linked,
+.prh-attr-table .prh-value-values-not-linked {
+  box-shadow: inset 3px 0 0 0 color-mix(in srgb, currentColor 30%, transparent);
+}
+.prh-attr-table .prh-value-shop { background: var(--prh-shop-bg) !important; color: var(--prh-shop-fg) !important; }
+.prh-attr-table .prh-value-rz { background: var(--prh-rz-bg) !important; color: var(--prh-rz-fg) !important; }
+.prh-attr-table .prh-value-unlinked { background: var(--prh-missing-bg) !important; color: var(--prh-missing-fg) !important; }
+.prh-attr-table .prh-value-not-linked { background: var(--prh-notLinked-bg) !important; color: var(--prh-notLinked-fg) !important; }
+.prh-attr-table .prh-value-values-not-linked { background: var(--prh-valuesNotLinked-bg) !important; color: var(--prh-valuesNotLinked-fg) !important; }
+.prh-attr-table .prh-value-unlinked,
+.prh-attr-table .prh-value-not-linked,
+.prh-attr-table .prh-value-values-not-linked { font-weight: 600; }
+.prh-attr-table .prh-value-shop:hover,
+.prh-attr-table .prh-value-rz:hover,
+.prh-attr-table .prh-value-unlinked:hover,
+.prh-attr-table .prh-value-not-linked:hover,
+.prh-attr-table .prh-value-values-not-linked:hover { filter: brightness(0.97); }
+
+.prh-attr-table tr.prh-unlinked-start > td {
+  border-top: 1px solid var(--prh-border, #eaeaea) !important;
+}
+body.prh-center .prh-attr-table { margin-left: auto !important; margin-right: auto !important; }
+body.prh-center tr.prh-center-main-row > td:nth-child(2) { text-align: center !important; }
+
+tr.prh-name-main-row > td:nth-child(2) {
+  font-size: var(--prh-name-size, 14px) !important;
+  line-height: 1.35 !important;
+}
+tr.prh-name-main-row > td:nth-child(2) a { font-size: inherit !important; }
+
+/* --- описи --- */
+.prh-description-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+  width: 100%;
+}
+.prh-description-box { min-width: 0; }
+.prh-description-box h3 {
+  margin: 0 0 6px;
+  font-family: var(--prh-font-sans, sans-serif);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--prh-muted, #787774);
+}
+.prh-description-compacted { height: auto !important; min-height: 0 !important; }
+.prh-description-compacted .tox-tinymce,
+.prh-description-compacted > textarea { display: none !important; }
+
+.prh-compact-description {
+  box-sizing: border-box;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 12px 14px;
+  border: 1px solid var(--prh-border, #eaeaea);
+  border-radius: 12px;
+  background: var(--prh-surface, #fff);
+  color: var(--prh-ink, #2f3437);
+  font-family: var(--prh-font-sans, sans-serif);
+  font-size: var(--prh-description-size, 14px) !important;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.prh-compact-description :is(p, div, span, li, a, strong, em) { font-size: inherit !important; }
+.prh-compact-description p { margin: 0 0 6px !important; padding: 0 !important; min-height: 0 !important; }
+.prh-compact-description p:last-child { margin-bottom: 0 !important; }
+.prh-compact-description h1, .prh-compact-description h2, .prh-compact-description h3,
+.prh-compact-description h4, .prh-compact-description h5, .prh-compact-description h6 {
+  margin: 10px 0 5px !important; padding: 0 !important;
+}
+.prh-compact-description ul, .prh-compact-description ol { margin: 5px 0 7px 22px !important; padding: 0 !important; }
+.prh-compact-description img { max-width: 100%; height: auto; border-radius: 8px; }
+/* --- тулбар --- */
+#prh-toolbar {
+  position: fixed;
+  z-index: 2147483647;
+  right: 14px;
+  bottom: 14px;
+  width: min(760px, calc(100vw - 28px));
+  border: 1px solid var(--prh-border, #eaeaea);
+  border-radius: 12px;
+  background: var(--prh-surface, #fff);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+  color: var(--prh-ink, #2f3437);
+  font-family: var(--prh-font-sans, sans-serif);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow: hidden;
+}
+#prh-toolbar details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 40px;
+  padding: 9px 12px;
+  cursor: pointer;
+  list-style: none;
+  background: var(--prh-surface, #fff);
+  border-bottom: 1px solid transparent;
+  user-select: none;
+}
+#prh-toolbar details[open] > summary { border-bottom-color: var(--prh-border, #eaeaea); }
+#prh-toolbar details > summary::-webkit-details-marker { display: none; }
+#prh-toolbar .prh-toolbar-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--prh-heading, #111);
+}
+#prh-toolbar .prh-count {
+  display: inline-block;
+  border-radius: 9999px;
+  padding: 1px 8px;
+  background: #f1f0ee;
+  color: var(--prh-muted, #787774);
+  font-family: var(--prh-font-mono, monospace);
+  font-size: 10px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+#prh-toolbar .prh-collapse-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--prh-muted, #787774);
+  font-size: 11px;
+  font-weight: 500;
+}
+#prh-toolbar .prh-collapse-text::before { content: 'Згорнути'; }
+#prh-toolbar details:not([open]) .prh-collapse-text::before { content: 'Розгорнути'; }
+#prh-toolbar .prh-chevron {
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+  transition: transform .2s ease;
+  transform: rotate(180deg);
+}
+#prh-toolbar details:not([open]) .prh-chevron { transform: rotate(0deg); }
+#prh-toolbar .prh-chevron svg { display: block; width: 100%; height: 100%; }
+
+#prh-toolbar .prh-section-heading {
+  padding: 12px 12px 4px;
+  color: var(--prh-muted, #787774);
+  font-family: var(--prh-font-mono, monospace);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+#prh-toolbar .prh-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px 10px;
+}
+#prh-toolbar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  cursor: pointer;
+  padding: 5px 10px;
+  border: 1px solid var(--prh-border, #eaeaea);
+  border-radius: 9999px;
+  background: var(--prh-surface, #fff);
+  color: var(--prh-ink, #2f3437);
+  font-size: 12px;
+  transition: border-color .15s ease, background .15s ease;
+}
+#prh-toolbar label:hover { border-color: var(--prh-border-strong, #e2e1dc); background: var(--prh-surface-2, #fbfbfa); }
+#prh-toolbar label:has(input:checked) { border-color: var(--prh-accent, #111); color: var(--prh-heading, #111); }
+#prh-toolbar input[type='checkbox'] { margin: 0; accent-color: var(--prh-accent, #111); }
+#prh-toolbar input[type='range'] { accent-color: var(--prh-accent, #111); }
+
+#prh-toolbar .prh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 2px 12px 12px;
+}
+#prh-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--prh-border, #eaeaea);
+  border-radius: 6px;
+  background: var(--prh-surface, #fff);
+  color: var(--prh-ink, #2f3437);
+  padding: 6px 11px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  transition: border-color .15s ease, background .15s ease, transform .1s ease;
+}
+#prh-toolbar button:hover { border-color: var(--prh-border-strong, #e2e1dc); background: var(--prh-surface-2, #fbfbfa); }
+#prh-toolbar button:active { transform: scale(0.98); }
+#prh-toolbar button.prh-active { border-color: var(--prh-accent, #111); color: var(--prh-heading, #111); background: var(--prh-surface-2, #fbfbfa); }
+#prh-toolbar button svg { display: block; width: 14px; height: 14px; }
+
+#prh-toolbar .prh-settings-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 12px;
+  border-top: 1px solid var(--prh-border, #eaeaea);
+  background: var(--prh-surface-2, #fbfbfa);
+}
+#prh-toolbar .prh-settings-panel[hidden] { display: none !important; }
+#prh-toolbar .prh-panel-title {
+  grid-column: 1 / -1;
+  color: var(--prh-muted, #787774);
+  font-family: var(--prh-font-mono, monospace);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+#prh-toolbar .prh-size-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid var(--prh-border, #eaeaea);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: var(--prh-surface, #fff);
+}
+#prh-toolbar .prh-size-control input[type='range'] { width: 96px; margin: 0; cursor: pointer; }
+#prh-toolbar .prh-size-control output {
+  min-width: 38px;
+  text-align: right;
+  font-family: var(--prh-font-mono, monospace);
+  font-size: 11px;
+  color: var(--prh-heading, #111);
+}
+#prh-toolbar .prh-color-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid var(--prh-border, #eaeaea);
+  border-radius: 8px;
+  padding: 6px 10px;
+  background: var(--prh-surface, #fff);
+}
+#prh-toolbar .prh-color-count {
+  color: var(--prh-muted, #787774);
+  font-family: var(--prh-font-mono, monospace);
+  font-size: 11px;
+}
+#prh-toolbar .prh-color-item input[type='color'] {
+  width: 32px;
+  height: 24px;
+  padding: 2px;
+  border: 1px solid var(--prh-border, #eaeaea);
+  border-radius: 6px;
+  background: var(--prh-surface, #fff);
+  cursor: pointer;
+}
+#prh-toolbar .prh-reset-colors { grid-column: 1 / -1; justify-self: start; }
+#prh-toolbar .prh-error { color: #9f2f2d; font-weight: 600; }
+
+@media (max-width: 1100px) {
+  .prh-description-pair { grid-template-columns: minmax(0, 1fr); }
+}

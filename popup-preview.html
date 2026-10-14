@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>APL Helper — preview</title>
+    <!-- Статичное превью дизайна popup. Открывается прямо в браузере (file://). -->
+    <link rel="stylesheet" href="./src/popup/popup.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <span class="app-mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect class="mark-bg" x="0" y="0" width="28" height="28" rx="7" />
+          <path
+            class="mark-stroke"
+            d="M6.5 17.5c0-4.14 3.36-7.5 7.5-7.5s7.5 3.36 7.5 7.5"
+            stroke-width="1.7"
+            stroke-linecap="round"
+          />
+          <path
+            class="mark-stroke"
+            d="M6.5 20.5h15"
+            stroke-width="1.7"
+            stroke-linecap="round"
+          />
+        </svg>
+      </span>
+      <div class="app-heading">
+        <h1>APL Helper</h1>
+        <p>Управление модулями расширения</p>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="service" style="--index: 0">
+        <div class="service__header">
+          <span class="service__label">ContentScript Gomer</span>
+          <span class="service__count">5</span>
+        </div>
+        <div class="service__card">
+          <div class="module" style="--index: 0">
+            <div class="module__info">
+              <span class="module__title">Приховати деталі</span>
+              <span class="module__desc">Додає кнопку приховати деталі</span>
+            </div>
+            <div class="module__control">
+              <span class="badge badge--on">Вкл</span>
+              <label class="switch"
+                ><input type="checkbox" checked /><span class="switch__track"
+                  ><span class="switch__thumb"></span></span
+              ></label>
+            </div>
+          </div>
+          <div class="module" style="--index: 1">
+            <div class="module__info">
+              <span class="module__title">Пам'ятати налаштовані фільтри</span>
+              <span class="module__desc"
+                >При переході по вкладкам зберігаються фільтри, id, bpm_number,
+                category_id</span
+              >
+            </div>
+            <div class="module__control">
+              <span class="badge badge--on">Вкл</span>
+              <label class="switch"
+                ><input type="checkbox" checked /><span class="switch__track"
+                  ><span class="switch__thumb"></span></span
+              ></label>
+            </div>
+          </div>
+          <div class="module" style="--index: 2">
+            <div class="module__info">
+              <span class="module__title">Фікс панели</span>
+            </div>
+            <div class="module__control">
+              <span class="badge badge--off">Выкл</span>
+              <label class="switch"
+                ><input type="checkbox" /><span class="switch__track"
+                  ><span class="switch__thumb"></span></span
+              ></label>
+            </div>
+          </div>
+          <div class="module" style="--index: 3">
+            <div class="module__info">
+              <span class="module__title">Додати кнопку заповнити задачу</span>
+            </div>
+            <div class="module__control">
+              <span class="badge badge--off">Выкл</span>
+              <label class="switch"
+                ><input type="checkbox" /><span class="switch__track"
+                  ><span class="switch__thumb"></span></span
+              ></label>
+            </div>
+          </div>
+          <div class="module" style="--index: 4">
+            <div class="module__info">
+              <span class="module__title">Додати кнопку закрити задачу</span>
+            </div>
+            <div class="module__control">
+              <span class="badge badge--off">Выкл</span>
+              <label class="switch"
+                ><input type="checkbox" /><span class="switch__track"
+                  ><span class="switch__thumb"></span></span
+              ></label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="service" style="--index: 1">
+        <div class="service__header">
+          <span class="service__label">ContentScript SF</span>
+          <span class="service__count">1</span>
+        </div>
+        <div class="service__card">
+          <div class="module" style="--index: 0">
+            <div class="module__info">
+              <span class="module__title"
+                >Додати кнопки да сторінку конструктор умов</span
+              >
+            </div>
+            <div class="module__control">
+              <span class="badge badge--on">Вкл</span>
+              <label class="switch"
+                ><input type="checkbox" checked /><span class="switch__track"
+                  ><span class="switch__thumb"></span></span
+              ></label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="service" style="--index: 2">
+        <div class="service__header">
+          <span class="service__label">ContentScript Lisa</span>
+          <span class="service__count">1</span>
+        </div>
+        <div class="service__card">
+          <div class="module" style="--index: 0">
+            <div class="module__info">
+              <span class="module__title">Відкрити всі послання з задач</span>
+            </div>
+            <div class="module__control">
+              <span class="badge badge--on">Вкл</span>
+              <label class="switch"
+                ><input type="checkbox" checked /><span class="switch__track"
+                  ><span class="switch__thumb"></span></span
+              ></label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="service" style="--index: 3">
+        <div class="service__header">
+          <span class="service__label">ContentScript Krusty</span>
+          <span class="service__count">1</span>
+        </div>
+        <div class="service__card">
+          <div class="module" style="--index: 0">
+            <div class="module__info">
+              <span class="module__title"
+                >Скопіювати не прив'язані значення</span
+              >
+            </div>
+            <div class="module__control">
+              <span class="badge badge--on">Вкл</span>
+              <label class="switch"
+                ><input type="checkbox" checked /><span class="switch__track"
+                  ><span class="switch__thumb"></span></span
+              ></label>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>v1.0.0</span>
+      <span class="sep">·</span>
+      <span>5 из 8 включено</span>
+    </footer>
+  </body>
+</html>

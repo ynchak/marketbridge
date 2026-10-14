@@ -1,0 +1,369 @@
+/* --- Geist (vendored, SIL OFL). local() uses a system copy; иначе грузим из бандла --- */
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: local("Geist"), local("Geist Sans"),
+    url("./fonts/Geist-Variable.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: local("Geist Mono"),
+    url("./fonts/GeistMono-Variable.woff2") format("woff2");
+}
+
+:root {
+  --canvas: #f7f6f3;
+  --surface: #ffffff;
+  --surface-2: #fbfbfa;
+  --border: #eaeaea;
+  --border-strong: #e2e1dc;
+  --ink: #2f3437;
+  --heading: #111111;
+  --muted: #787774;
+  --accent: #111111;
+  --switch-off: #e6e4df;
+  --thumb: #ffffff;
+  --badge-on-bg: #edf3ec;
+  --badge-on-fg: #346538;
+  --badge-off-bg: #f1f0ee;
+  --badge-off-fg: #787774;
+  --focus: #1f6c9f;
+
+  --sans: "Geist", "Geist Sans", "SF Pro Display", "Switzer", "Helvetica Neue",
+    system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", "SF Mono", "JetBrains Mono", ui-monospace,
+    "SFMono-Regular", Menlo, Consolas, monospace;
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #131312;
+    --surface: #1b1b19;
+    --surface-2: #20201d;
+    --border: #2a2a26;
+    --border-strong: #3a3a34;
+    --ink: #d9d6ce;
+    --heading: #f3f1ea;
+    --muted: #8c8a80;
+    --accent: #f3f1ea;
+    --switch-off: #33322d;
+    --thumb: #f3f1ea;
+    --badge-on-bg: #20281f;
+    --badge-on-fg: #9cc79f;
+    --badge-off-bg: #262622;
+    --badge-off-fg: #8c8a80;
+    --focus: #7fb4e0;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  width: 380px;
+  min-width: 370px;
+  max-width: 400px;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.6;
+  position: relative;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Ambient warm light spot — fixed, non-interactive, very low opacity */
+body::before {
+  content: "";
+  position: fixed;
+  top: -150px;
+  left: 50%;
+  width: 520px;
+  height: 320px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    60% 60% at 50% 40%,
+    rgba(190, 170, 130, 0.16),
+    transparent 70%
+  );
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* --- Header --- */
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 18px 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.app-mark {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+.app-mark .mark-bg {
+  fill: var(--heading);
+}
+.app-mark .mark-stroke {
+  stroke: var(--canvas);
+}
+
+.app-heading h1 {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 22px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--heading);
+}
+
+.app-heading p {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* --- Content --- */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 0 18px 4px;
+  position: relative;
+  z-index: 1;
+}
+
+.service {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.service__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px;
+}
+
+.service__label {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+}
+
+.service__count {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  padding: 1px 7px;
+}
+
+.service__card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.service__card:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* --- Module row --- */
+.module {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 15px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s ease;
+}
+.module:last-child {
+  border-bottom: none;
+}
+.module:hover {
+  background: var(--surface-2);
+}
+
+.module__info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.module__title {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--heading);
+}
+.module__desc {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.module__control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* --- Badges --- */
+.badge {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 7px;
+  border-radius: 9999px;
+}
+.badge--on {
+  background: var(--badge-on-bg);
+  color: var(--badge-on-fg);
+}
+.badge--off {
+  background: var(--badge-off-bg);
+  color: var(--badge-off-fg);
+}
+
+/* --- Toggle switch --- */
+.switch {
+  position: relative;
+  display: inline-flex;
+  width: 38px;
+  height: 22px;
+  flex-shrink: 0;
+}
+.switch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.switch__track {
+  position: absolute;
+  inset: 0;
+  background: var(--switch-off);
+  border-radius: 9999px;
+  transition: background 0.2s ease;
+}
+.switch__thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  background: var(--thumb);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 9999px;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.switch input:checked + .switch__track {
+  background: var(--accent);
+}
+.switch input:checked + .switch__track .switch__thumb {
+  transform: translateX(16px);
+}
+.switch input:focus-visible + .switch__track {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* --- Empty state --- */
+.empty-state {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--muted);
+  font-size: 12px;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+}
+
+/* --- Footer --- */
+.app-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 18px 18px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--muted);
+  position: relative;
+  z-index: 1;
+}
+.app-footer .sep {
+  opacity: 0.5;
+}
+
+/* --- Scrollbar --- */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border: 3px solid var(--canvas);
+  border-radius: 9999px;
+}
+
+/* --- Motion --- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .service,
+  .module {
+    animation: rise 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--index, 0) * 55ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service,
+  .module {
+    animation: none;
+  }
+}

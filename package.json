@@ -1,0 +1,19 @@
+{
+  "name": "rsbuild-vanilla-js",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "rsbuild build",
+    "check": "biome check --write",
+    "dev": "rsbuild dev --open",
+    "format": "biome format --write",
+    "icons": "node scripts/generate-icons.mjs",
+    "preview": "rsbuild preview"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.2.3",
+    "@resvg/resvg-js": "^2.6.2",
+    "@rsbuild/core": "^1.5.14"
+  }
+}

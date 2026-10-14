@@ -1,0 +1,19 @@
+/**
+ * Реестр сервиса Lisa.
+ * Модули обнаруживаются автоматически из папки ./modules.
+ */
+
+import { discoverModules } from "@services/discoverModules.js";
+
+export const service = {
+  name: "Lisa",
+  title: "ContentScript Lisa",
+  order: 3,
+};
+
+export const modules = discoverModules(
+  import.meta.webpackContext("./modules", {
+    recursive: false,
+    regExp: /\.js$/,
+  })
+);
