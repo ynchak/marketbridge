@@ -160,7 +160,7 @@ tr.prh-name-main-row > td:nth-child(2) a { font-size: inherit !important; }
   z-index: 2147483647;
   right: 14px;
   bottom: 14px;
-  width: min(760px, calc(100vw - 28px));
+  max-width: min(760px, calc(100vw - 28px));
   border: 1px solid var(--prh-border, #eaeaea);
   border-radius: 12px;
   background: var(--prh-surface, #fff);
