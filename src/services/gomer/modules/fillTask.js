@@ -3,6 +3,7 @@
 import { appendToolbarButton, createButton } from "@utils/dom.js";
 import * as Log from "@utils/log.js";
 import { API_ENDPOINT, getRequestId, updateRequest } from "./api.js";
+import { collectRzIds } from "./rzIds.js";
 
 export const meta = {
   title: "Додати кнопку заповнити задачу",
@@ -26,35 +27,9 @@ let fillTaskButton = null;
  * @returns {Promise<Array<string>>} Массив URL товаров.
  */
 const collectItemUrls = async () => {
-  // Использование более прямого, селективного запроса: ищем сразу целевые span
-  const allRzIdSpans = document.querySelectorAll("tr.sync-sources li span");
-  const targetText = "RZ ID:";
-  const itemUrls = [];
-
-  if (allRzIdSpans.length === 0) {
-    Log.warn(
-      MODULE_SOURCE,
-      "RZ ID элементы не найдены. Возвращаем пустой массив."
-    );
-    return [];
-  }
-
-  for (const span of allRzIdSpans) {
-    // Проверяем, что текст li содержит RZ ID: (проверяем родителя)
-    if (span.parentNode.textContent.includes(targetText)) {
-      // Используем текст родителя, чтобы быть уверенным в формате 'RZ ID: 12345'
-      const fullText = span.parentNode.textContent;
-
-      // Regex для более надежного извлечения ID: ищем 1+ цифр после "RZ ID:"
-      const match = fullText.match(/RZ ID:\s*(\d+)/i);
-
-      if (match) {
-        const itemId = match[1].trim();
-        // Собираем полный URL
-        itemUrls.push(`https://rozetka.com.ua/ua/${itemId}/p${itemId}`);
-      }
-    }
-  }
+  const itemUrls = collectRzIds().map(
+    (itemId) => `https://rozetka.com.ua/ua/${itemId}/p${itemId}`
+  );
 
   if (itemUrls.length === 0) {
     Log.warn(MODULE_SOURCE, "❌ Найдено 0 валидных RZ ID. Отмена.");
