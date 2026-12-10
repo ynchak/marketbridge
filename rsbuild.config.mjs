@@ -25,6 +25,10 @@ export default defineConfig({
         html: false,
         import: "./src/services/krusty/index.js",
       },
+      akin: {
+        html: false,
+        import: "./src/services/akin/index.js",
+      },
     },
   },
 

@@ -53,6 +53,11 @@
       "matches": ["https://gomer.rozetka.company/gomerApp/*"],
       "js": ["static/js/krusty.js"],
       "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://ccc-app-brown.vercel.app/*"],
+      "js": ["static/js/akin.js"],
+      "run_at": "document_idle"
     }
   ]
 }
